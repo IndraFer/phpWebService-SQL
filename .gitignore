@@ -1,20 +1,23 @@
 # === Custom Project Files ===
-AGENT*.md
-MEMORY*.md
-SKILL*.md
-ANATOMY*.md
-DESIGN*.md
-PRD*.md
-UI_UX*.md
-CONCEPT*.md
-PLAN*.md
-TASK*.md
-AUDIT*.md
-IMPLEMENTATION*.md
-REFERENCES/
+*.md
+!README.md
+!CHANGELOG.md
+.memorypedia/
+memorypedia/
 data/
 media/
+uploads/
 sessions/
+REFERENCES/
+
+# === Coding Agent Harness ===
+.agent*/
+.pi*/
+.hermes*/
+.mercury*/
+.claude*/
+.codex*/
+.gemini*/
 
 # === Environment / Config ===
 .env
@@ -22,7 +25,20 @@ sessions/
 .env.local
 .env.*.local
 *.env
-#!.env.example
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.join-secret
+*credentials*
+*-credentials.json
+service-account*.json
+data/
+instance/
+uploads/
+backups/
+dumps/
 
 # === Logs ===
 logs/
@@ -43,15 +59,21 @@ build/
 *.swo
 *.lock
 *.lock-wscript
+!uv.lock
+!package-lock.json
 
 # === Database ===
 *.db
+*.db-wal
+*.db-shm
+*.sqlite
 *.sqlite3
-*.sql
 *.sql.gz
 *.backup.sql
 db.sqlite3-journal
 *.db-journal
+!database/schema.sql
+!migrations/*.sql
 
 # === Python ===
 __pycache__/
@@ -111,6 +133,7 @@ lib-cov/
 web_modules/
 jspm_packages/
 build/Release
+public/vendor/
 bower_components/
 .grunt
 serverless/
@@ -142,8 +165,8 @@ Homestead.json
 Homestead.yaml
 
 # === Docker ===
-Dockerfile.*
-docker-compose.*
+# Dockerfile & docker-compose SENGAJA tidak di-ignore: keduanya bagian dari
+# hasil kerja (penerapan on-premise) dan wajib ikut ter-commit.
 .dockerenv
 !.dockerignore
 
